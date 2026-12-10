@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Phone, MapPin, Heart, Clock } from 'lucide-react';
+import { Instagram, Phone, MapPin, CreditCard, Heart } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/products';
 
 export default function Footer() {
@@ -51,16 +51,15 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Informasi & Navigasi */}
+        {/* Pembayaran & Menu */}
         <div className="space-y-4 text-sm">
-          <h4 className="font-serif text-lg font-bold text-[#F9C7D9]">Info Pembayaran & Menu</h4>
-          <div className="bg-white/5 border border-[#E68DAE]/30 rounded-2xl p-4 backdrop-blur-sm space-y-1.5">
-            <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#F2A7C3] font-bold">
-              <Clock size={14} /> Walk-In Fitting
+          <h4 className="font-serif text-lg font-bold text-[#F9C7D9]">Rekening Resmi</h4>
+          <div className="bg-white/5 border border-[#E68DAE]/30 rounded-2xl p-4 backdrop-blur-sm">
+            <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#F2A7C3] font-bold mb-1">
+              <CreditCard size={14} /> Bank {BUSINESS_INFO.bank.name}
             </p>
-            <p className="text-xs text-[#E5C8D4] leading-relaxed">
-              Tanpa appointment, terakhir kedatangan pukul 19.30 WIB. Detail pembayaran DP dikonfirmasi langsung melalui WhatsApp resmi admin.
-            </p>
+            <p className="text-lg font-mono font-bold text-white tracking-wider">{BUSINESS_INFO.bank.number}</p>
+            <p className="text-xs text-[#E5C8D4] mt-0.5">a.n. {BUSINESS_INFO.bank.holder}</p>
           </div>
           <div className="flex flex-wrap gap-4 text-xs text-[#E5C8D4] pt-1">
             <Link to="/koleksi" className="hover:text-white transition">Katalog</Link>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Heart,
   Clock,
@@ -15,6 +16,8 @@ import {
   XCircle,
   Scissors,
   Info,
+  Copy,
+  Check,
   MessageCircle,
   CheckCircle2,
 } from 'lucide-react';
@@ -139,11 +142,19 @@ const rentalTerms = [
 ];
 
 export default function SyaratKetentuan() {
+  const [copied, setCopied] = useState(false);
+
+  const copyRekening = () => {
+    navigator.clipboard.writeText(BUSINESS_INFO.bank.number);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <div className="w-full min-h-screen bg-[#FFF8FA] py-14 px-4">
       <div className="max-w-5xl mx-auto">
         {/* HEADER */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FCE8F0] border border-[#F2C6D8] text-xs font-bold uppercase tracking-[0.2em] text-[#C2547E] mb-3">
             <Heart size={13} className="fill-[#C2547E]" /> Lasera Attire Guide
           </span>
@@ -153,6 +164,31 @@ export default function SyaratKetentuan() {
           <p className="text-sm sm:text-base text-[#6D4758] max-w-xl mx-auto">
             Mohon membaca panduan fitting dan seluruh syarat & ketentuan penyewaan dengan teliti sebelum datang fitting atau melakukan pembayaran DP.
           </p>
+        </div>
+
+        {/* REKENING CARD */}
+        <div className="bg-gradient-to-r from-[#3A1E2B] via-[#532439] to-[#8E2F55] text-white rounded-3xl p-6 sm:p-8 mb-12 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-[#3A1E2B]/15">
+          <div className="flex items-center gap-4 text-center sm:text-left">
+            <div className="p-3.5 rounded-2xl bg-white/10 text-[#F6B4CD] hidden sm:block">
+              <CreditCard size={28} />
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-widest text-[#F6B4CD] font-bold">
+                Rekening Resmi Bank {BUSINESS_INFO.bank.name}
+              </p>
+              <p className="text-2xl sm:text-3xl font-mono font-bold tracking-wider my-1">
+                {BUSINESS_INFO.bank.number}
+              </p>
+              <p className="text-xs text-[#E5C8D4]">a.n. {BUSINESS_INFO.bank.holder}</p>
+            </div>
+          </div>
+          <button
+            onClick={copyRekening}
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#FCE8F0] text-[#3A1E2B] font-bold text-xs px-5 py-3 rounded-xl transition shrink-0 shadow"
+          >
+            {copied ? <Check size={16} className="text-[#C2547E]" /> : <Copy size={16} className="text-[#C2547E]" />}
+            {copied ? 'Nomor Tersalin!' : 'Salin No. Rekening'}
+          </button>
         </div>
 
         {/* SECTION 1: RULES FITTING KEBAYA */}

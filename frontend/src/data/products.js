@@ -13,8 +13,13 @@ export const BUSINESS_INFO = {
   igUrl: "https://instagram.com/lasera.attire",
   tiktokHandle: "@lasera.attire",
   tiktokUrl: "https://tiktok.com/@lasera.attire",
-  waNumber: "6285134564139",
-  waDisplay: "0851-3456-4139",
+  waNumber: "628818688192",
+  waDisplay: "+62 881-8688-192",
+  bank: {
+    name: "BCA",
+    number: "8021242519",
+    holder: "Anisa Nurmalasari",
+  },
   addressNote:
     "Fitting dilakukan tanpa appointment sesuai jam operasional (terakhir kedatangan pukul 19.30 WIB). Hubungi admin via WhatsApp untuk share lokasi.",
 };
@@ -208,6 +213,26 @@ export const kebayaData = {
     priceStart: "Hubungi Admin",
     packages: buildPackages(null),
     images: ["/kebaya/K-017.webp"],
+  },
+  "K-018": {
+    name: "Morena Pink",
+    ld: "Free Resize (Tanya Admin untuk Detail LD)",
+    include: INCLUDE_5_ITEM,
+    description: DEFAULT_DESC,
+    priceNumber: 400000,
+    priceStart: "Rp 400.000",
+    packages: buildPackages(400000),
+    images: ["/kebaya/K-018.webp"],
+  },
+  "K-019": {
+    name: "Narena Pink Blue",
+    ld: "Free Resize (Tanya Admin untuk Detail LD)",
+    include: INCLUDE_5_ITEM,
+    description: DEFAULT_DESC,
+    priceNumber: 400000,
+    priceStart: "Rp 400.000",
+    packages: buildPackages(400000),
+    images: ["/kebaya/K-019.webp"],
   },
 };
 
