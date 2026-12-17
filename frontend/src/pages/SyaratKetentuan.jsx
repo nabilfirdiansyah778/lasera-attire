@@ -134,7 +134,6 @@ const rentalTerms = [
       "Dilarang mencuci kebaya (setelah dipakai tidak perlu dicuci).",
       "Apabila ingin menyetrika jilbab/inner menggunakan suhu rendah.",
       "Dilarang merubah bentuk kebaya (menjahit, melepas payet/kancing).",
-      "Lasera Attire tidak melayani pengiriman melalui ekspedisi.",
       "Penyewa berhak memilih item lain apabila item yang di-booking belum dikembalikan oleh penyewa sebelumnya atau terjadi kerusakan pada kebaya yang di-booking.",
       "Ketika pengambilan mohon cek kembali kebaya dan kelengkapan sewa.",
     ],
